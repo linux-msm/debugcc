@@ -26,7 +26,8 @@ static struct gcc_mux gcc = {
 		.mux_mask = 0x3ff,
 
 		.div_reg = 0x62000,
-		.div_mask = 0xf,
+		.div_shift = 12,
+		.div_mask = 0xf << 12,
 		.div_val = 4,
 	},
 
