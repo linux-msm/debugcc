@@ -25,6 +25,7 @@ platforms = [
   'qcs404',
   'sc7180',
   'sc8280xp',
+  'sdm660',
   'sdm845',
   'sm6115',
   'sm6125',
