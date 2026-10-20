@@ -264,6 +264,7 @@ static struct measure_clk msm8998_clocks[] = {
 
 	{ "gpucc_rbcpr_clk", &gpu_cc, 0x3 },
 	{ "gpucc_rbbmtimer_clk", &gpu_cc, 0x5 },
+	{ "gpucc_gfx3d_clk", &gpu_cc, 0x8 },
 	{ "gpucc_gfx3d_isense_clk", &gpu_cc, 0xa },
 	{}
 };
