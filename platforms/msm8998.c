@@ -70,7 +70,7 @@ static struct debug_mux gpu_cc = {
 	.enable_mask = BIT(16),
 
 	.mux_reg = 0x120,
-	.mux_mask = 0x3ff,
+	.mux_mask = 0xf,
 
 	.div_reg = 0x120,
 	.div_shift = 17,
