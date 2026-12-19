@@ -60,6 +60,11 @@ static struct debug_mux mmss_cc = {
 
 	.mux_reg = 0x900,
 	.mux_mask = 0x3ff,
+
+	.div_reg = 0x900,
+	.div_shift = 17,
+	.div_mask = 0x3 << 17,
+	.div_val = 1,
 };
 
 /* rudimentary muxes to enable APC debug clocks */

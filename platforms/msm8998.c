@@ -26,7 +26,8 @@ static struct gcc_mux gcc = {
 		.mux_mask = 0x3ff,
 
 		.div_reg = 0x62000,
-		.div_mask = 0xf,
+		.div_shift = 12,
+		.div_mask = 0xf << 12,
 		.div_val = 4,
 	},
 
@@ -49,6 +50,11 @@ static struct debug_mux mm_cc = {
 
 	.mux_reg = 0x900,
 	.mux_mask = 0x3ff,
+
+	.div_reg = 0x900,
+	.div_shift = 17,
+	.div_mask = 0x3 << 17,
+	.div_val = 1,
 };
 
 static struct debug_mux gpu_cc = {
@@ -64,7 +70,12 @@ static struct debug_mux gpu_cc = {
 	.enable_mask = BIT(16),
 
 	.mux_reg = 0x120,
-	.mux_mask = 0x3ff,
+	.mux_mask = 0xf,
+
+	.div_reg = 0x120,
+	.div_shift = 17,
+	.div_mask = 0x3 << 17,
+	.div_val = 1,
 };
 
 static struct measure_clk msm8998_clocks[] = {
@@ -253,6 +264,7 @@ static struct measure_clk msm8998_clocks[] = {
 
 	{ "gpucc_rbcpr_clk", &gpu_cc, 0x3 },
 	{ "gpucc_rbbmtimer_clk", &gpu_cc, 0x5 },
+	{ "gpucc_gfx3d_clk", &gpu_cc, 0x8 },
 	{ "gpucc_gfx3d_isense_clk", &gpu_cc, 0xa },
 	{}
 };
